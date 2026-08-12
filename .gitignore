@@ -3,6 +3,7 @@ __pycache__/
 *.py[cod]
 .venv/
 venv/
+.playwright-cli/
 
 # Third-party content and local source documents are fetched/reused locally.
 data/raw/
