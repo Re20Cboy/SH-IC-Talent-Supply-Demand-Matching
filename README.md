@@ -6,7 +6,7 @@
 
 ## 在线查看
 
-- [静态 Dashboard](https://re20cboy.github.io/SH-IC产业人才供需匹配预测分析模型/outputs/demo_report.html)
+- [静态 Dashboard](https://re20cboy.github.io/SH-IC-Talent-Supply-Demand-Matching/outputs/demo_report.html)
 - [课题研究报告](上海集成电路人才供需匹配预测模型Demo课题报告.docx)
 - [数据质量说明](outputs/data_quality.md)
 
