@@ -1,0 +1,11 @@
+﻿program_id,school,program,level,region,confidence,source_id,source_url,source_status,course_count
+P001,上海师范大学,集成电路设计与集成系统（建设中）,本科,徐汇/奉贤,medium,shnu_huali_collaboration,https://jwc.shnu.edu.cn/75/28/c17153a816424/page.htm,ok,7
+P002,上海交通大学,微电子科学与工程,本科,闵行,high,sjtu_microelectronics_plan,https://icisee.sjtu.edu.cn/benkesheng-pyjh/820.html,ok,8
+P003,上海工程技术大学,微电子封装现代产业学院,现代产业学院,松江/长宁,medium,sues_ic_microprogram_2025,https://www.sues.edu.cn/52/ef/c17469a283375/page.htm,ok,6
+P004,上海理工大学,集成电路科学与工程研究生微专业,研究生微专业,杨浦,medium,usst_ic_microprogram_2025,https://oece.usst.edu.cn/2025/0523/c9135a341949/page.htm,ok,9
+P005,东华大学,集成电路技术微专业,微专业,松江/长宁,medium,dhu_ic_microprogram_2025,https://jw.dhu.edu.cn/2025/1014/c22080a366894/page.htm,ok,8
+P006,同济大学,集成电路卓越工程师方向,研究生/工程硕博士,杨浦/嘉定,medium,tongji_ic_excellent_engineer,https://ncee.tongji.edu.cn/rcpy/rcpyly1/jcdl.htm,ok,8
+P007,复旦大学,集成电路科学与工程,本科,邯郸/张江,high,fudan_ic_learning_manual_2024,https://jwc.fudan.edu.cn/_upload/article/files/d4/56/707002a8413b8a3cc690244c1118/7ce2563d-ca6d-43a1-8bc6-9c7910041950.pdf,ok,20
+P008,华东师范大学,集成电路科学与工程微专业,微专业,闵行/普陀,high,ecnu_ic_microprogram_2025,https://ieeic.ecnu.edu.cn/c7/b4/c50822a706484/page.htm,ok,17
+P009,上海电力大学,集成电路设计与集成系统,本科,浦东/杨浦,high,shiep_ic_program,https://dxxy.shiep.edu.cn/f1/86/c5183a258438/page.htm,ok,13
+P010,上海大学,微电子科学与工程,本科,宝山/嘉定,medium,shu_microelectronics_program,https://sme.shu.edu.cn/info/1025/1567.htm,ok,7

@@ -1,0 +1,28 @@
+name: Demo smoke test
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  smoke-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - name: Install Chinese fonts
+        run: sudo apt-get update && sudo apt-get install -y fonts-noto-cjk
+      - run: pip install -r requirements.txt
+      - run: python scripts/run_demo.py --skip-fetch
+        env:
+          DEMO_GROWTH_RATE: "0.20"
+      - run: python scripts/build_research_report.py
+      - name: Verify outputs
+        run: |
+          test -s outputs/demo_report.html
+          test -s outputs/talent_supply_demand_demo.xlsx
+          test -s outputs/data_quality.md
+          test -s 上海集成电路人才供需匹配预测模型Demo课题报告.docx

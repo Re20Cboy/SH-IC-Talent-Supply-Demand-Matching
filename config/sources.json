@@ -1,0 +1,393 @@
+[
+  {
+    "id": "local_requirement_doc",
+    "name": "国家人才供需适配模型需求文档",
+    "type": "local_docx",
+    "path": "国家人才供需适配模型.docx",
+    "fallback_text": "构建人才供需适配预测模型，面向高校专业供给、产业岗位需求、技能缺口和区域吸纳能力，输出供需匹配度、结构偏离度、专业预警指数、岗位缺口指数、技能缺口指数和区域吸纳指数。第一版以公开数据形成可解释 Demo，不输出未经可靠数据支持的绝对人数。",
+    "use": "需求边界、指标体系、模型任务"
+  },
+  {
+    "id": "shnu_huali_collaboration",
+    "name": "上海师范大学与上海华力集成电路制造有限公司签署产学研合作框架协议",
+    "type": "school_page",
+    "url": "https://jwc.shnu.edu.cn/75/28/c17153a816424/page.htm",
+    "school": "上海师范大学",
+    "region": "徐汇/奉贤",
+    "program": "集成电路设计与集成系统（建设中）",
+    "level": "本科",
+    "confidence": "medium",
+    "course_hints": [
+      "上师大-华力共建课程（待公开细化）",
+      "芯片设计与制造实践",
+      "产学研实践基地项目"
+    ],
+    "use": "上师大集成电路专业建设与产教融合背景"
+  },
+  {
+    "id": "miitec_ic_role_standard",
+    "name": "集成电路产业人才岗位能力要求",
+    "type": "standard_pdf",
+    "url": "https://www.miitec.cn/cms_files/filemanager/839957490/attach/20259/D00700E32BAD45C26882EE224A57E05D.pdf?fileName=%E9%9B%86%E6%88%90%E7%94%B5%E8%B7%AF%E4%BA%A7%E4%B8%9A%E4%BA%BA%E6%89%8D%E5%B2%97%E4%BD%8D%E8%83%BD%E5%8A%9B%E8%A6%81%E6%B1%82.pdf",
+    "use": "岗位类别、岗位能力、技能词表"
+  },
+  {
+    "id": "shanghai_advanced_manufacturing_14th",
+    "name": "上海市先进制造业发展“十四五”规划",
+    "type": "industry_page",
+    "url": "https://www.shanghaiinvest.com/cn/viewfile.php?id=16449",
+    "use": "上海集成电路产业链方向、重点技术、区域载体"
+  },
+  {
+    "id": "shanghai_strategic_industry_14th",
+    "name": "上海市战略性新兴产业和先导产业发展“十四五”规划",
+    "type": "industry_page",
+    "url": "https://czj.sh.gov.cn/zys_8908/zt/rmzt/dbzx/zczx/xgzc/20210730/6d19d2137d394a569fbb17fd22b89a57.html",
+    "use": "集成电路年均增速、设计/制造/装备材料重点方向"
+  },
+  {
+    "id": "shanghai_eit_2025_events",
+    "name": "2025年上海电子信息产业领域十件大事",
+    "type": "industry_page",
+    "url": "https://sheitc.sh.gov.cn/dsxxjyzl/20260204/35ee9e126da84cfe8457a356acea0711.html",
+    "use": "上海集成电路产业规模与增长背景"
+  },
+  {
+    "id": "pudong_ic_2024_news",
+    "name": "浦东集成电路产业规模公开报道",
+    "type": "industry_page",
+    "url": "https://www.news.cn/local/20250108/0d19e3a67da7409194fc3b3f8438db64/c.html",
+    "use": "浦东/张江区域吸纳能力背景"
+  },
+  {
+    "id": "job_sdf_homepage",
+    "name": "Job-SDF 数据集主页",
+    "type": "job_dataset_page",
+    "url": "https://job-sdf.github.io/",
+    "use": "公开招聘技能需求预测数据集背景"
+  },
+  {
+    "id": "job_sdf_github",
+    "name": "Job-SDF benchmark GitHub",
+    "type": "job_dataset_page",
+    "url": "https://raw.githubusercontent.com/Job-SDF/benchmark/main/README.md",
+    "use": "公开招聘技能需求预测数据集结构说明"
+  },
+  {
+    "id": "sh_italent_ic_jobs_2020",
+    "name": "海聚英才：沪上集成电路企业招聘汇总",
+    "type": "job_page",
+    "url": "https://www.sh-italent.com/Article/202010/202010120001.shtml",
+    "company": "上海集成电路企业专场",
+    "region": "上海",
+    "confidence": "medium",
+    "job_hints": [
+      "资深刻蚀工艺经理",
+      "研发工程师",
+      "设备工程师",
+      "中芯国际集成电路制造（上海）有限公司",
+      "中微半导体设备（上海）股份有限公司",
+      "上海华虹集成电路有限责任公司",
+      "上海复旦微电子集团股份有限公司",
+      "安集微电子科技（上海）股份有限公司",
+      "上海微电子装备（集团）股份有限公司"
+    ],
+    "use": "上海集成电路企业与岗位公开招聘样本"
+  },
+  {
+    "id": "huali_2026_campus_hit",
+    "name": "上海华力2026届校园招聘公开信息",
+    "type": "job_page",
+    "url": "https://career.hit.edu.cn/zhxy-xszyfzpt/zpxx/zczphxq?id=MjhmYWIzZGY1ZDEwNDg5MWExN2IwNjYyYWM2OTljNjc%3D",
+    "company": "上海华力集成电路制造有限公司",
+    "region": "上海",
+    "confidence": "medium",
+    "job_hints": [
+      "先进工艺集成研发工程师",
+      "先进工艺研发工程师",
+      "良率提升工程师",
+      "工艺集成工程师",
+      "设备工程师",
+      "微电子、材料、物理、计算机、自动控制、化学"
+    ],
+    "use": "上海晶圆制造岗位需求样本"
+  },
+  {
+    "id": "smic_2023_campus_seu",
+    "name": "中芯国际校园招聘公开信息",
+    "type": "job_page",
+    "url": "https://radio.seu.edu.cn/2022/1102/c19216a425650/pagem.htm",
+    "company": "中芯国际",
+    "region": "上海/北京/天津/深圳",
+    "confidence": "medium",
+    "job_hints": [
+      "工艺整合工程师",
+      "产品研发工程师",
+      "设计服务工程师",
+      "WAT测试工程师",
+      "工艺工程师",
+      "良率提升工程师",
+      "材料、电子、光学、化学、微电子、物理、计算机、机械、软件开发、数学、自动化"
+    ],
+    "use": "晶圆制造、设计服务、测试岗位需求样本"
+  },
+  {
+    "id": "zhaoxin_2026_campus",
+    "name": "上海兆芯2026校园招聘岗位",
+    "type": "job_page",
+    "url": "https://campus.51job.com/zhaoxin2026/job.html",
+    "company": "上海兆芯集成电路股份有限公司",
+    "region": "上海",
+    "confidence": "medium",
+    "job_hints": [
+      "数字IC设计工程师",
+      "验证工程师",
+      "后端设计工程师",
+      "Verilog",
+      "VHDL",
+      "计算机体系结构",
+      "数字集成电路设计"
+    ],
+    "use": "上海芯片设计岗位需求样本"
+  },
+  {
+    "id": "brite_semi_campus",
+    "name": "灿芯半导体校园招聘",
+    "type": "job_page",
+    "url": "https://www.britesemi.com/Join_Us/Campus_Recruitment.jsp",
+    "company": "灿芯半导体（上海）股份有限公司",
+    "region": "上海/苏州/合肥/天津/成都",
+    "confidence": "medium",
+    "job_hints": [
+      "模拟电路设计与验证工程师",
+      "模拟IP",
+      "ADC",
+      "DAC",
+      "LDO",
+      "DCDC",
+      "Layout",
+      "BRING UP",
+      "模拟CMOS集成电路设计"
+    ],
+    "use": "芯片设计与验证岗位需求样本"
+  },
+  {
+    "id": "faraday_campus_cn",
+    "name": "智原科技校园招聘岗位",
+    "type": "job_page",
+    "url": "https://www.faraday-tech.com/cn/main/job/suzhou/school",
+    "company": "智原科技",
+    "region": "长三角",
+    "confidence": "medium",
+    "job_hints": [
+      "模拟设计工程师",
+      "存储器设计工程师",
+      "自动布局布线工程师",
+      "ASIC设计实现工程师",
+      "Cadence",
+      "Hspice",
+      "Verilog-A",
+      "PrimeTime",
+      "Design Compiler",
+      "formal verification"
+    ],
+    "use": "长三角芯片设计与EDA岗位需求样本"
+  },
+  {
+    "id": "sjtu_microelectronics_plan",
+    "name": "上海交通大学微电子科学与工程人才培养计划说明",
+    "type": "school_page",
+    "url": "https://icisee.sjtu.edu.cn/benkesheng-pyjh/820.html",
+    "school": "上海交通大学",
+    "region": "闵行",
+    "program": "微电子科学与工程",
+    "level": "本科",
+    "confidence": "high",
+    "course_hints": [
+      "现代数字集成电路",
+      "现代模拟集成电路",
+      "信号与系统",
+      "计算机体系结构",
+      "半导体工艺与器件",
+      "硬件描述语言",
+      "集成电路设计和工艺",
+      "计算机编程"
+    ],
+    "use": "上海高校集成电路相关课程供给"
+  },
+  {
+    "id": "sues_ic_microprogram_2025",
+    "name": "上海工程技术大学微电子封装现代产业学院公开信息",
+    "type": "school_page",
+    "url": "https://www.sues.edu.cn/52/ef/c17469a283375/page.htm",
+    "school": "上海工程技术大学",
+    "region": "松江/长宁",
+    "program": "微电子封装现代产业学院",
+    "level": "现代产业学院",
+    "confidence": "medium",
+    "course_hints": [
+      "集成电路设计",
+      "集成电路制造",
+      "芯片封装",
+      "芯片测试",
+      "微电子封装现代产业学院",
+      "产教融合项目"
+    ],
+    "use": "上海高校集成电路相关课程供给"
+  },
+  {
+    "id": "usst_ic_microprogram_2025",
+    "name": "上海理工大学集成电路科学与工程研究生微专业",
+    "type": "school_page",
+    "url": "https://oece.usst.edu.cn/2025/0523/c9135a341949/page.htm",
+    "school": "上海理工大学",
+    "region": "杨浦",
+    "program": "集成电路科学与工程研究生微专业",
+    "level": "研究生微专业",
+    "confidence": "medium",
+    "course_hints": [
+      "微电子",
+      "集成电路设计",
+      "测试",
+      "封装",
+      "工艺",
+      "集成电路装备",
+      "实践环节"
+    ],
+    "use": "上海高校集成电路相关课程供给"
+  },
+  {
+    "id": "dhu_ic_microprogram_2025",
+    "name": "东华大学集成电路技术微专业招生简章",
+    "type": "school_page",
+    "url": "https://jw.dhu.edu.cn/2025/1014/c22080a366894/page.htm",
+    "school": "东华大学",
+    "region": "松江/长宁",
+    "program": "集成电路技术微专业",
+    "level": "微专业",
+    "confidence": "medium",
+    "course_hints": [
+      "半导体物理",
+      "芯片材料",
+      "工艺原理",
+      "智能芯片先进材料与制造技术",
+      "集成电路前沿讲座",
+      "实训基地",
+      "产教协同"
+    ],
+    "use": "上海高校集成电路相关课程供给"
+  },
+  {
+    "id": "tongji_ic_excellent_engineer",
+    "name": "同济大学国家卓越工程师学院集成电路方向",
+    "type": "school_page",
+    "url": "https://ncee.tongji.edu.cn/rcpy/rcpyly1/jcdl.htm",
+    "school": "同济大学",
+    "region": "杨浦/嘉定",
+    "program": "集成电路卓越工程师方向",
+    "level": "研究生/工程硕博士",
+    "confidence": "medium",
+    "course_hints": [
+      "芯片设计自动化",
+      "集成电路设计",
+      "微纳电子学基础",
+      "智能与信息系统芯片",
+      "智能EDA",
+      "设计制造协同"
+    ],
+    "use": "上海高校集成电路相关课程供给"
+  },
+  {
+    "id": "fudan_ic_learning_manual_2024",
+    "name": "复旦大学集成电路与微纳电子创新学院本科生学习手册（2024版）",
+    "type": "school_pdf",
+    "url": "https://jwc.fudan.edu.cn/_upload/article/files/d4/56/707002a8413b8a3cc690244c1118/7ce2563d-ca6d-43a1-8bc6-9c7910041950.pdf",
+    "school": "复旦大学",
+    "region": "邯郸/张江",
+    "program": "集成电路科学与工程",
+    "level": "本科",
+    "confidence": "high",
+    "course_hints": [
+      "半导体物理与器件",
+      "模拟集成电路设计原理",
+      "数字集成电路设计原理",
+      "集成电路工艺原理",
+      "电子设计自动化",
+      "集成电路测试方法和技术",
+      "SPICE仿真",
+      "程序设计"
+    ],
+    "use": "上海高校集成电路相关课程供给"
+  },
+  {
+    "id": "ecnu_ic_microprogram_2025",
+    "name": "华东师范大学集成电路科学与工程微专业2025年招生简章",
+    "type": "school_page",
+    "url": "https://ieeic.ecnu.edu.cn/c7/b4/c50822a706484/page.htm",
+    "school": "华东师范大学",
+    "region": "闵行/普陀",
+    "program": "集成电路科学与工程微专业",
+    "level": "微专业",
+    "confidence": "high",
+    "course_hints": [
+      "集成电路华章：开启科技新视界",
+      "半导体物理及器件",
+      "数字电路及芯片设计实践",
+      "模拟电路及芯片设计实践",
+      "集成电路 AI 芯片",
+      "集成电路工艺与器件仿真",
+      "数字集成电路设计基础",
+      "传感器技术",
+      "半导体器件原理",
+      "低维传感器件与表征测试"
+    ],
+    "use": "上海高校集成电路相关课程供给"
+  },
+  {
+    "id": "shiep_ic_program",
+    "name": "上海电力大学集成电路设计与集成系统专业介绍",
+    "type": "school_page",
+    "url": "https://dxxy.shiep.edu.cn/f1/86/c5183a258438/page.htm",
+    "school": "上海电力大学",
+    "region": "浦东/杨浦",
+    "program": "集成电路设计与集成系统",
+    "level": "本科",
+    "confidence": "high",
+    "course_hints": [
+      "半导体物理",
+      "半导体器件基础",
+      "集成电路测试与封装",
+      "数字集成电路设计与分析",
+      "集成电路工艺原理",
+      "CMOS集成电路原理与设计",
+      "模拟集成电路设计与分析",
+      "单片机原理及应用",
+      "信号与线性系统分析",
+      "FPGA应用开发",
+      "ASIC专用集成电路流程设计实践",
+      "芯片测试实践"
+    ],
+    "use": "上海高校集成电路相关课程供给"
+  },
+  {
+    "id": "shu_microelectronics_program",
+    "name": "上海大学微电子科学与工程专业介绍",
+    "type": "school_page",
+    "url": "https://sme.shu.edu.cn/info/1025/1567.htm",
+    "school": "上海大学",
+    "region": "宝山/嘉定",
+    "program": "微电子科学与工程",
+    "level": "本科",
+    "confidence": "medium",
+    "course_hints": [
+      "芯片设计",
+      "实践流片",
+      "集成分析",
+      "微纳工艺",
+      "封装测试",
+      "工程实践",
+      "产教融合项目"
+    ],
+    "use": "上海高校集成电路相关课程供给"
+  }
+]

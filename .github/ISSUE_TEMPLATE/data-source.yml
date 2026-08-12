@@ -1,0 +1,36 @@
+name: 新数据源
+description: 推荐公开高校、岗位、产业或区域数据源
+title: "[数据源] "
+labels: ["data-source"]
+body:
+  - type: input
+    id: url
+    attributes:
+      label: 来源 URL
+    validations:
+      required: true
+  - type: dropdown
+    id: type
+    attributes:
+      label: 来源类型
+      options:
+        - 高校培养方案/课程
+        - 企业招聘/岗位
+        - 岗位能力标准
+        - 产业规划/统计
+        - 区域吸纳信号
+    validations:
+      required: true
+  - type: textarea
+    id: purpose
+    attributes:
+      label: 建议用途与说明
+    validations:
+      required: true
+  - type: checkboxes
+    id: access
+    attributes:
+      label: 公开访问确认
+      options:
+        - label: 该来源无需登录即可访问，且未包含不应公开提交的个人数据。
+          required: true

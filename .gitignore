@@ -1,0 +1,44 @@
+.DS_Store
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Third-party content and local source documents are fetched/reused locally.
+data/raw/
+国家人才供需适配模型.docx
+
+# Detailed extracts may contain redistributed webpage text or contact details.
+data/processed/courses.csv
+data/processed/jobs.csv
+data/processed/public_job_samples.csv
+data/processed/raw_text_samples.csv
+data/processed/skill_match_audit.csv
+data/processed/sources.csv
+
+# Generated aggregate tables are kept locally; CI regenerates them from config.
+data/processed/*.csv
+!data/processed/forecast.csv
+!data/processed/course_skill_matrix.csv
+!data/processed/job_skill_mentions.csv
+!data/processed/match_heatmap.csv
+!data/processed/method_notes.csv
+!data/processed/metrics.csv
+!data/processed/program_skill_matrix.csv
+!data/processed/programs.csv
+!data/processed/regional_absorption.csv
+!data/processed/role_demand_heat.csv
+!data/processed/role_skill_matrix.csv
+!data/processed/schools.csv
+!data/processed/skill_demand_heat.csv
+!data/processed/skill_gap_top10.csv
+!data/processed/skills.csv
+
+# Generated workbooks/logs and local launch bundles.
+outputs/talent_supply_demand_demo.xlsx
+outputs/run_latest.log
+outputs/app_open_test.log
+outputs/report_render/
+outputs/report_render_*/
+*.app/
+使用说明.md

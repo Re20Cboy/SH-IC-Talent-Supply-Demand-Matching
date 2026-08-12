@@ -1,0 +1,11 @@
+﻿skill_id,demand_weight,avg_supply_weight,skill,category,skill_gap,public_job_mentions,open_job_skill_heat
+S028,100.0,7.01,EDA工具,EDA 工具,92.99,10,57.33
+S017,74.4,3.6,Verilog,Verilog/SystemVerilog/UVM,70.81,10,57.33
+S022,66.21,0.0,时序分析,EDA 工具,66.21,7,25.79
+S010,60.7,2.42,良率提升,工程实践/项目能力,58.28,12,62.29
+S020,57.2,0.0,RTL设计,Verilog/SystemVerilog/UVM,57.2,8,19.68
+S033,52.55,1.43,Python,Python/C/C++,51.12,0,0.0
+S023,54.01,3.01,逻辑综合,EDA 工具,50.99,6,22.29
+S024,50.99,1.3,物理设计,版图设计,49.7,17,84.33
+S030,57.15,17.81,ASIC流程,工程实践/项目能力,39.34,14,64.84
+S050,37.88,0.0,IP核,EDA 工具,37.88,0,0.0
