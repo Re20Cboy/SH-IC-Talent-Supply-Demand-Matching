@@ -11,7 +11,7 @@ import pandas as pd
 from PIL import Image, ImageDraw, ImageFont
 from docx import Document
 from docx.enum.table import WD_CELL_VERTICAL_ALIGNMENT, WD_TABLE_ALIGNMENT
-from docx.enum.text import WD_ALIGN_PARAGRAPH
+from docx.enum.text import WD_ALIGN_PARAGRAPH, WD_TAB_ALIGNMENT, WD_TAB_LEADER
 from docx.oxml import OxmlElement
 from docx.oxml.ns import qn
 from docx.shared import Cm, Inches, Pt, RGBColor
@@ -42,8 +42,8 @@ REPORT_CHART_IMAGES = [
 # These family names render consistently in Microsoft Word and LibreOffice on
 # macOS. The SC-suffixed aliases can be substituted incorrectly by headless LO.
 BODY_FONT = "SimSong"
-HEAD_FONT = "Hiragino Sans GB"
-FALLBACK_FONT = "Arial Unicode MS"
+HEAD_FONT = "Heiti SC"
+WESTERN_FONT = "Times New Roman"
 BLUE = RGBColor(31, 78, 121)
 DARK = RGBColor(31, 41, 55)
 MUTED = RGBColor(90, 103, 122)
@@ -51,6 +51,25 @@ BLACK = RGBColor(0, 0, 0)
 HEADER_FILL = "E8EEF5"
 LIGHT_FILL = "F6F8FB"
 CALLOUT_FILL = "F2F6FA"
+IMAGE_TEXT_BLACK = "#000000"
+
+
+class BlackTextDraw:
+    """Delegate drawing operations while enforcing black text in report figures."""
+
+    def __init__(self, draw: ImageDraw.ImageDraw) -> None:
+        self._draw = draw
+
+    def __getattr__(self, name: str) -> Any:
+        return getattr(self._draw, name)
+
+    def text(self, *args: Any, **kwargs: Any) -> Any:
+        kwargs["fill"] = IMAGE_TEXT_BLACK
+        return self._draw.text(*args, **kwargs)
+
+    def multiline_text(self, *args: Any, **kwargs: Any) -> Any:
+        kwargs["fill"] = IMAGE_TEXT_BLACK
+        return self._draw.multiline_text(*args, **kwargs)
 
 
 def df(name: str) -> pd.DataFrame:
@@ -115,7 +134,6 @@ def wrap_draw_text(draw: ImageDraw.ImageDraw, text: str, font: ImageFont.FreeTyp
     if current:
         lines.append(current)
     return lines
-
 
 def draw_wrapped(
     draw: ImageDraw.ImageDraw,
@@ -184,7 +202,7 @@ def draw_matrix(draw: ImageDraw.ImageDraw, x: int, y: int, rows: int, cols: int,
 def create_algorithm_diagram(stats: dict[str, Any]) -> Path:
     ASSETS.mkdir(parents=True, exist_ok=True)
     image = Image.new("RGB", (2600, 1500), "#ffffff")
-    draw = ImageDraw.Draw(image)
+    draw = BlackTextDraw(ImageDraw.Draw(image))
     title_font = find_font(52, bold=True)
     sub_font = find_font(28)
     stage_font = find_font(30, bold=True)
@@ -201,10 +219,10 @@ def create_algorithm_diagram(stats: dict[str, Any]) -> Path:
         draw.text((x + (w - tw) // 2, y - th // 2), text, font=font, fill=fill)
 
     def panel(x: int, y: int, w: int, h: int, title: str, color: str, fill: str = "#fbfdff") -> None:
-        draw.rounded_rectangle((x, y, x + w, y + h), radius=26, fill=fill, outline="#d7dee8", width=2)
-        draw.rounded_rectangle((x, y, x + w, y + 70), radius=26, fill=color, outline=color, width=0)
-        draw.rectangle((x, y + 42, x + w, y + 70), fill=color)
-        centered_text(x, y + 36, w, title, stage_font, "#ffffff")
+        draw.rounded_rectangle((x, y, x + w, y + h), radius=26, fill=fill, outline=color, width=3)
+        draw.rounded_rectangle((x, y, x + w, y + 70), radius=26, fill=fill, outline=color, width=3)
+        draw.rectangle((x + 2, y + 42, x + w - 2, y + 70), fill=fill)
+        centered_text(x, y + 36, w, title, stage_font, IMAGE_TEXT_BLACK)
 
     def chip(x: int, y: int, text: str, color: str, fill: str) -> None:
         tw, _ = text_size(text, small_font)
@@ -422,7 +440,7 @@ def create_step_detail_diagrams(
 
     def make_canvas(title: str, subtitle: str, accent: str) -> tuple[Image.Image, ImageDraw.ImageDraw]:
         image = Image.new("RGB", (2200, 1180), "#ffffff")
-        draw = ImageDraw.Draw(image)
+        draw = BlackTextDraw(ImageDraw.Draw(image))
         title_font = find_font(50, bold=True)
         sub_font = find_font(27)
         draw.text((70, 48), title, font=title_font, fill=colors["dark"])
@@ -453,10 +471,10 @@ def create_step_detail_diagrams(
         accent: str,
         fill: str = "#fbfdff",
     ) -> None:
-        draw.rounded_rectangle((x, y, x + w, y + h), radius=24, fill=fill, outline=colors["line"], width=2)
-        draw.rounded_rectangle((x, y, x + w, y + 58), radius=24, fill=accent, outline=accent, width=0)
-        draw.rectangle((x, y + 34, x + w, y + 58), fill=accent)
-        centered(draw, x, y + 31, w, title, find_font(27, bold=True), "#ffffff")
+        draw.rounded_rectangle((x, y, x + w, y + h), radius=24, fill=fill, outline=accent, width=3)
+        draw.rounded_rectangle((x, y, x + w, y + 58), radius=24, fill=fill, outline=accent, width=3)
+        draw.rectangle((x + 2, y + 34, x + w - 2, y + 58), fill=fill)
+        centered(draw, x, y + 31, w, title, find_font(27, bold=True), IMAGE_TEXT_BLACK)
 
     def card(
         draw: ImageDraw.ImageDraw,
@@ -750,7 +768,7 @@ def create_step_detail_diagrams(
 
 def chart_canvas(title: str, subtitle: str, *, height: int = 1450) -> tuple[Image.Image, ImageDraw.ImageDraw]:
     image = Image.new("RGB", (2400, height), "#ffffff")
-    draw = ImageDraw.Draw(image)
+    draw = BlackTextDraw(ImageDraw.Draw(image))
     draw.text((120, 70), title, font=find_font(48, bold=True), fill="#172033")
     draw.text((120, 142), subtitle, font=find_font(25), fill="#64748b")
     draw.line((120, 205, 2280, 205), fill="#dbe3ec", width=3)
@@ -853,18 +871,18 @@ def create_report_visualizations(
         for col_idx, column in enumerate(role_cols):
             score = float(row[column])
             ratio = score / max_value
-            fill = mix_hex("#eff6ff", "#1d4ed8", ratio)
+            fill = mix_hex("#f4f7fb", "#a9c1f4", ratio)
             x = left + col_idx * cell_w
             draw.rectangle((x, y, x + cell_w - 8, y + cell_h - 8), fill=fill, outline="#ffffff", width=3)
             label = fmt_num(score, 1)
             tw = draw.textbbox((0, 0), label, font=value_font)[2]
-            draw.text((x + (cell_w - 8 - tw) / 2, y + 31), label, font=value_font, fill="#ffffff" if ratio > 0.52 else ink)
+            draw.text((x + (cell_w - 8 - tw) / 2, y + 31), label, font=value_font, fill=ink)
             if abs(score - max_value) < 1e-9:
                 draw.rectangle((x + 2, y + 2, x + cell_w - 10, y + cell_h - 10), outline=gold, width=6)
     legend_y = 1420
     draw.text((120, legend_y), "匹配度", font=find_font(21, bold=True), fill=ink)
     for idx in range(6):
-        color = mix_hex("#eff6ff", "#1d4ed8", idx / 5)
+        color = mix_hex("#f4f7fb", "#a9c1f4", idx / 5)
         draw.rectangle((255 + idx * 76, legend_y, 323 + idx * 76, legend_y + 28), fill=color)
     draw.text((735, legend_y), f"0  ->  {fmt_num(max_value, 1)}（当前样本最大值）", font=find_font(20), fill=muted)
     chart_footer(draw, "来源：data/processed/match_heatmap.csv；低分也可能反映公开课程证据不足，不能直接等同于培养质量不足。", y=1550)
@@ -1013,16 +1031,16 @@ def set_row_repeat_header(row) -> None:
 
 
 def set_run_font(run, size=None, bold=None, color=None, font: str = BODY_FONT) -> None:
-    run.font.name = font
+    run.font.name = WESTERN_FONT
     run._element.rPr.rFonts.set(qn("w:eastAsia"), font)
-    run._element.rPr.rFonts.set(qn("w:ascii"), font)
-    run._element.rPr.rFonts.set(qn("w:hAnsi"), font)
+    run._element.rPr.rFonts.set(qn("w:ascii"), WESTERN_FONT)
+    run._element.rPr.rFonts.set(qn("w:hAnsi"), WESTERN_FONT)
+    run._element.rPr.rFonts.set(qn("w:cs"), WESTERN_FONT)
     if size is not None:
         run.font.size = Pt(size)
     if bold is not None:
         run.bold = bold
-    if color is not None:
-        run.font.color.rgb = color
+    run.font.color.rgb = BLACK
 
 
 def style_paragraph(paragraph, before=0, after=6, line=1.5, first_line=True) -> None:
@@ -1057,27 +1075,29 @@ def set_doc_styles(doc: Document) -> None:
     section.right_margin = Cm(2.5)
     section.header_distance = Cm(1.2)
     section.footer_distance = Cm(1.2)
+    section.different_first_page_header_footer = True
 
     normal = doc.styles["Normal"]
-    normal.font.name = BODY_FONT
+    normal.font.name = WESTERN_FONT
     normal._element.rPr.rFonts.set(qn("w:eastAsia"), BODY_FONT)
     normal._element.rPr.rFonts.set(qn("w:ascii"), "Times New Roman")
     normal._element.rPr.rFonts.set(qn("w:hAnsi"), "Times New Roman")
     normal.font.size = Pt(10.5)
+    normal.font.color.rgb = BLACK
 
-    for style_name, size, color in [
-        ("Heading 1", 15, BLUE),
-        ("Heading 2", 13, BLUE),
-        ("Heading 3", 11.5, DARK),
+    for style_name, size in [
+        ("Heading 1", 15),
+        ("Heading 2", 13),
+        ("Heading 3", 11.5),
     ]:
         style = doc.styles[style_name]
-        style.font.name = HEAD_FONT
+        style.font.name = WESTERN_FONT
         style._element.rPr.rFonts.set(qn("w:eastAsia"), HEAD_FONT)
-        style._element.rPr.rFonts.set(qn("w:ascii"), "Arial")
-        style._element.rPr.rFonts.set(qn("w:hAnsi"), "Arial")
+        style._element.rPr.rFonts.set(qn("w:ascii"), WESTERN_FONT)
+        style._element.rPr.rFonts.set(qn("w:hAnsi"), WESTERN_FONT)
         style.font.size = Pt(size)
         style.font.bold = True
-        style.font.color.rgb = color
+        style.font.color.rgb = BLACK
         style.paragraph_format.space_before = Pt(12 if style_name == "Heading 1" else 8)
         style.paragraph_format.space_after = Pt(6)
         style.paragraph_format.line_spacing = 1.35
@@ -1086,16 +1106,21 @@ def set_doc_styles(doc: Document) -> None:
     header.text = ""
     header.alignment = WD_ALIGN_PARAGRAPH.RIGHT
     hrun = header.add_run("上海集成电路人才供需匹配预测模型 Demo 课题研究报告")
-    set_run_font(hrun, size=8.5, color=MUTED, font=HEAD_FONT)
+    set_run_font(hrun, size=8.5, color=BLACK, font=HEAD_FONT)
 
     footer = section.footer.paragraphs[0]
     footer.text = ""
     footer.alignment = WD_ALIGN_PARAGRAPH.CENTER
     r1 = footer.add_run("第 ")
-    set_run_font(r1, size=9, color=MUTED)
+    set_run_font(r1, size=9, color=BLACK)
     add_page_number(footer)
     r2 = footer.add_run(" 页")
-    set_run_font(r2, size=9, color=MUTED)
+    set_run_font(r2, size=9, color=BLACK)
+
+    first_header = section.first_page_header.paragraphs[0]
+    first_header.text = ""
+    first_footer = section.first_page_footer.paragraphs[0]
+    first_footer.text = ""
 
 
 def add_para(
@@ -1109,20 +1134,21 @@ def add_para(
     before=0,
     align=None,
     first_line=True,
+    font=BODY_FONT,
 ) -> None:
     p = doc.add_paragraph()
     style_paragraph(p, before=before, after=after, first_line=first_line)
     if align is not None:
         p.alignment = align
     run = p.add_run(text)
-    set_run_font(run, size=size, bold=bold, color=color or DARK)
+    set_run_font(run, size=size, bold=bold, color=BLACK, font=font)
 
 
 def add_heading(doc: Document, text: str, level: int = 1) -> None:
     p = doc.add_paragraph(style=f"Heading {min(level, 3)}")
     p.paragraph_format.first_line_indent = Cm(0)
     run = p.add_run(text)
-    set_run_font(run, size={1: 15, 2: 13, 3: 11.5}.get(level, 11.5), bold=True, color=BLUE if level < 3 else DARK, font=HEAD_FONT)
+    set_run_font(run, size={1: 15, 2: 13, 3: 11.5}.get(level, 11.5), bold=True, color=BLACK, font=HEAD_FONT)
 
 
 def add_bullets(doc: Document, items: Iterable[str]) -> None:
@@ -1132,7 +1158,7 @@ def add_bullets(doc: Document, items: Iterable[str]) -> None:
         p.paragraph_format.left_indent = Cm(0.75)
         p.paragraph_format.first_line_indent = Cm(-0.25)
         run = p.add_run(item)
-        set_run_font(run, size=10.5, color=DARK)
+        set_run_font(run, size=10.5, color=BLACK)
 
 
 def add_numbered(doc: Document, items: Iterable[str]) -> None:
@@ -1142,7 +1168,7 @@ def add_numbered(doc: Document, items: Iterable[str]) -> None:
         p.paragraph_format.left_indent = Cm(0.8)
         p.paragraph_format.first_line_indent = Cm(-0.28)
         run = p.add_run(item)
-        set_run_font(run, size=10.5, color=DARK)
+        set_run_font(run, size=10.5, color=BLACK)
 
 
 def set_table_width(table, widths: Sequence[float]) -> None:
@@ -1151,6 +1177,47 @@ def set_table_width(table, widths: Sequence[float]) -> None:
     for row in table.rows:
         for idx, width in enumerate(widths):
             row.cells[idx].width = Cm(width)
+
+
+def set_table_borders(table, *, top: int = 12, inside: int = 0, bottom: int = 12) -> None:
+    tbl_pr = table._tbl.tblPr
+    borders = tbl_pr.find(qn("w:tblBorders"))
+    if borders is None:
+        borders = OxmlElement("w:tblBorders")
+        tbl_pr.append(borders)
+    for edge, size in {
+        "top": top,
+        "left": 0,
+        "bottom": bottom,
+        "right": 0,
+        "insideH": inside,
+        "insideV": 0,
+    }.items():
+        node = borders.find(qn(f"w:{edge}"))
+        if node is None:
+            node = OxmlElement(f"w:{edge}")
+            borders.append(node)
+        node.set(qn("w:val"), "single" if size else "nil")
+        if size:
+            node.set(qn("w:sz"), str(size))
+            node.set(qn("w:color"), "000000")
+            node.set(qn("w:space"), "0")
+
+
+def set_cell_bottom_border(cell, size: int = 8) -> None:
+    tc_pr = cell._tc.get_or_add_tcPr()
+    borders = tc_pr.find(qn("w:tcBorders"))
+    if borders is None:
+        borders = OxmlElement("w:tcBorders")
+        tc_pr.append(borders)
+    bottom = borders.find(qn("w:bottom"))
+    if bottom is None:
+        bottom = OxmlElement("w:bottom")
+        borders.append(bottom)
+    bottom.set(qn("w:val"), "single")
+    bottom.set(qn("w:sz"), str(size))
+    bottom.set(qn("w:color"), "000000")
+    bottom.set(qn("w:space"), "0")
 
 
 def add_table(
@@ -1163,14 +1230,14 @@ def add_table(
     compact: bool = False,
 ) -> None:
     table = doc.add_table(rows=1, cols=len(headers))
-    table.style = "Table Grid"
     set_table_width(table, widths)
+    set_table_borders(table)
     set_row_cant_split(table.rows[0])
     set_row_repeat_header(table.rows[0])
     for i, text in enumerate(headers):
         cell = table.rows[0].cells[i]
         cell.text = ""
-        set_cell_shading(cell, HEADER_FILL)
+        set_cell_bottom_border(cell)
         if compact:
             set_cell_margins(cell, top=45, bottom=45, start=90, end=90)
         else:
@@ -1178,8 +1245,9 @@ def add_table(
         cell.vertical_alignment = WD_CELL_VERTICAL_ALIGNMENT.CENTER
         p = cell.paragraphs[0]
         style_paragraph(p, after=0, line=1.0 if compact else 1.15, first_line=False)
+        p.alignment = WD_ALIGN_PARAGRAPH.CENTER
         run = p.add_run(str(text))
-        set_run_font(run, size=8.2 if compact else 9.2, bold=True, color=DARK, font=HEAD_FONT)
+        set_run_font(run, size=8.2 if compact else 9.2, bold=True, color=BLACK, font=HEAD_FONT)
     for row in rows:
         data_row = table.add_row()
         set_row_cant_split(data_row)
@@ -1193,22 +1261,23 @@ def add_table(
             cell.vertical_alignment = WD_CELL_VERTICAL_ALIGNMENT.CENTER
             p = cell.paragraphs[0]
             style_paragraph(p, after=0, line=1.0 if compact else 1.15, first_line=False)
+            if i > 0 and len(str(text)) <= 18:
+                p.alignment = WD_ALIGN_PARAGRAPH.CENTER
             run = p.add_run(str(text))
-            set_run_font(run, size=font_size, color=DARK)
+            set_run_font(run, size=font_size, color=BLACK)
     doc.add_paragraph()
 
 
 def add_callout(doc: Document, title: str, body: str) -> None:
     table = doc.add_table(rows=1, cols=1)
-    table.style = "Table Grid"
     set_table_width(table, [15.6])
+    set_table_borders(table)
     cell = table.rows[0].cells[0]
-    set_cell_shading(cell, CALLOUT_FILL)
     set_cell_margins(cell, top=140, bottom=140, start=180, end=180)
     p = cell.paragraphs[0]
     style_paragraph(p, after=4, line=1.35, first_line=False)
     r = p.add_run(title)
-    set_run_font(r, size=10.5, bold=True, color=BLUE, font=HEAD_FONT)
+    set_run_font(r, size=10.5, bold=True, color=BLACK, font=HEAD_FONT)
     p2 = cell.add_paragraph()
     style_paragraph(p2, after=0, line=1.4, first_line=False)
     r2 = p2.add_run(body)
@@ -1221,7 +1290,32 @@ def add_caption(doc: Document, text: str) -> None:
     p.alignment = WD_ALIGN_PARAGRAPH.CENTER
     style_paragraph(p, before=0, after=8, line=1.2, first_line=False)
     run = p.add_run(text)
-    set_run_font(run, size=9, color=MUTED)
+    set_run_font(run, size=9, color=BLACK)
+
+
+def add_toc_page(doc: Document) -> None:
+    add_heading(doc, "目录", 1)
+    entries = [
+        ("摘要", "2"),
+        ("1 引言：研究背景、问题定义与 Demo 定位", "4"),
+        ("2 研究对象、目标与第一版交付判断", "5"),
+        ("3 输入数据体系：来源、维度、样例与质量控制", "5"),
+        ("4 模型方法：从输入数据到输出指标的算法过程", "7"),
+        ("5 指标体系：定义、公式与解释边界", "14"),
+        ("6 实验运行结果与当前 Demo 输出", "14"),
+        ("7 项目产物、使用场景与交付边界", "21"),
+        ("8 局限性与下一阶段工作计划", "22"),
+        ("9 结论与建议", "23"),
+        ("参考依据", "24"),
+    ]
+    for title, page in entries:
+        p = doc.add_paragraph()
+        style_paragraph(p, before=2, after=7, line=1.25, first_line=False)
+        p.paragraph_format.tab_stops.add_tab_stop(Cm(15.1), WD_TAB_ALIGNMENT.RIGHT, WD_TAB_LEADER.DOTS)
+        r1 = p.add_run(title)
+        set_run_font(r1, size=11, bold=title[0].isdigit(), color=BLACK)
+        r2 = p.add_run(f"\t{page}")
+        set_run_font(r2, size=11, color=BLACK)
 
 
 def add_algorithm_block(doc: Document) -> None:
@@ -1238,16 +1332,15 @@ def add_algorithm_block(doc: Document) -> None:
         "7.  导出 Dashboard、Excel 底表、数据质量说明与课题报告。",
     ]
     table = doc.add_table(rows=1, cols=1)
-    table.style = "Table Grid"
     set_table_width(table, [15.6])
+    set_table_borders(table)
     cell = table.rows[0].cells[0]
-    set_cell_shading(cell, LIGHT_FILL)
     set_cell_margins(cell, top=140, bottom=140, start=180, end=180)
     for idx, line in enumerate(lines):
         p = cell.paragraphs[0] if idx == 0 else cell.add_paragraph()
         style_paragraph(p, after=2, line=1.25, first_line=False)
         r = p.add_run(line)
-        set_run_font(r, size=9.2 if idx else 10, bold=(idx == 0), color=DARK, font=FALLBACK_FONT)
+        set_run_font(r, size=9.2 if idx else 10, bold=(idx == 0), color=BLACK, font=BODY_FONT)
     doc.add_paragraph()
 
 
@@ -1318,25 +1411,26 @@ def build_report() -> Path:
     set_doc_styles(doc)
 
     # Cover
-    add_para(doc, "上海集成电路人才供需匹配预测模型 Demo", size=22, bold=True, color=BLUE, align=WD_ALIGN_PARAGRAPH.CENTER, first_line=False, after=4, before=54)
-    add_para(doc, "课题研究报告", size=20, bold=True, color=BLUE, align=WD_ALIGN_PARAGRAPH.CENTER, first_line=False, after=16)
-    add_para(doc, "公开数据采集、技能向量检索匹配与指标生成模型", size=12, color=MUTED, align=WD_ALIGN_PARAGRAPH.CENTER, first_line=False, after=30)
-    add_table(
+    add_para(
         doc,
-        ["项目", "内容"],
-        [
-            ("研究对象", "上师大人才培养供给与上海集成电路产业岗位需求的匹配关系"),
-            ("当前版本", "Demo v0.3：公开数据增强 + 关键词/向量检索融合匹配"),
-            ("报告定位", "第一版可交付原型的研究方法说明、数据说明、算法说明与结果解释"),
-            ("生成日期", "2026-08-12"),
-        ],
-        [3.4, 12.1],
-        font_size=9.2,
+        "上海集成电路人才供需匹配预测模型Demo课题研究报告",
+        size=24,
+        bold=True,
+        align=WD_ALIGN_PARAGRAPH.CENTER,
+        first_line=False,
+        after=24,
+        before=145,
+        font=HEAD_FONT,
     )
-    add_callout(
+    add_para(
         doc,
-        "交付判断",
-        "本 Demo 可以作为第一版课题原型交付。它已经跑通“公开数据输入—技能矩阵构造—指标计算—Dashboard/Excel/报告输出”的闭环，但仍应被表述为可解释原型系统，而不是生产级预测平台或真实岗位缺口人数测算系统。",
+        "Research Report on the Shanghai Integrated Circuit Talent Supply-Demand Matching and Forecasting Model Demo",
+        size=15,
+        bold=True,
+        align=WD_ALIGN_PARAGRAPH.CENTER,
+        first_line=False,
+        after=0,
+        font=WESTERN_FONT,
     )
 
     doc.add_page_break()
@@ -1355,28 +1449,9 @@ def build_report() -> Path:
     )
     add_para(doc, "关键词：集成电路；人才供需匹配；公开数据；技能向量；TF-IDF；专业预警；区域吸纳", bold=True, first_line=False)
 
-    add_heading(doc, "目次", 1)
-    add_numbered(
-        doc,
-        [
-            "引言：研究背景、问题定义与 Demo 定位",
-            "研究对象、目标与第一版交付判断",
-            "输入数据体系：来源、维度、样例与质量控制",
-            "模型方法：从输入数据到输出指标的算法过程",
-            "指标体系：定义、公式与解释边界",
-            "实验运行结果与当前 Demo 输出",
-            "项目产物、使用场景与交付边界",
-            "局限性与下一阶段工作计划",
-            "结论与建议",
-        ]
-    )
-    add_para(
-        doc,
-        "格式说明：本报告结构参考 GB/T 7713.3-2014《科学技术报告编写规则》中“前置部分—正文部分—结论与建议”的科技报告组织方式，并结合当前 Demo 的算法说明需求进行了适度简化。",
-        size=9.5,
-        color=MUTED,
-        first_line=False,
-    )
+    doc.add_page_break()
+    add_toc_page(doc)
+    doc.add_page_break()
 
     add_heading(doc, "1 引言：研究背景、问题定义与 Demo 定位", 1)
     add_heading(doc, "1.1 研究背景", 2)
@@ -1681,7 +1756,6 @@ def build_report() -> Path:
         doc,
         f"当前公开证据下，上师大预警最高方向为{value(shnu_top['role_category'])}，预警指数 {fmt_num(shnu_top['professional_warning_index'])}。建议后续优先补齐数字 IC、IC 验证、EDA 工具、工程实践和校企项目相关证据。",
         bold=True,
-        color=BLUE,
     )
 
     add_heading(doc, "6.6 专业预警的跨岗位分布", 2)
@@ -1704,6 +1778,12 @@ def build_report() -> Path:
     add_para(
         doc,
         "当前项目产物包括静态 Dashboard、Excel 数据底表、数据质量说明、一键生成与打开 App、以及本课题研究报告。Dashboard 适合汇报展示，Excel 适合审计底层数据，data_quality.md 适合说明来源状态和缺失项，本报告适合解释方法论和模型结构。四类产物共同构成第一版 Demo 的交付包。",
+    )
+    add_para(
+        doc,
+        "项目已在 GitHub 公开开源。开源地址：https://github.com/Re20Cboy/SH-IC-Talent-Supply-Demand-Matching。仓库提供模型源码、公开来源配置、技能词表、聚合指标、静态 Dashboard、报告生成脚本、MIT License 和自动化测试配置；第三方网页原文缓存、本地需求文档、招聘联系信息及完整 Excel 底表不纳入公开仓库。",
+        bold=True,
+        first_line=False,
     )
     add_table(
         doc,
